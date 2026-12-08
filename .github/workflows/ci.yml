@@ -3,10 +3,10 @@ name: ci
 on:
   push:
     branches:
-      - main
+      - repro/ufo-devops-live
   pull_request:
     branches:
-      - main
+      - repro/ufo-devops-live
 
 jobs:
   ci:
@@ -18,8 +18,9 @@ jobs:
         with:
           node-version: 20
           cache: "pnpm"
+      - if: ${{ matrix.undefined_flag == 'true' }}
+        run: echo "unreachable"
       - run: pnpm install
       - run: pnpm lint
       - run: pnpm build
       - run: pnpm vitest --coverage
-      - uses: codecov/codecov-action@v6
