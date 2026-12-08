@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - repro/ufo-webhook-live
   pull_request:
     branches:
       - main
