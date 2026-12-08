@@ -19,7 +19,7 @@ jobs:
           node-version: 20
           cache: "pnpm"
       # Live Test B: actionlint + HITL verification
-      - if: ${{ nonexistent_ctx.flag == 'true' }}
+      - if: false
         run: echo "unreachable"
       - run: pnpm install
       - run: pnpm lint
